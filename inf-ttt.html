@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+       text-align: center;
+       background-color: rgb(66, 246, 186);
+       /* background-color: red; */
+       }
+   
+      .cont{
+       height:70vmin;
+       margin:50px;
+       display:flex;
+       justify-content: center;
+       background-color: rgb(66, 246, 186);
+       /* background-color: maroon; */
+      } 
+      #board{
+       display:flex;
+       width: 60vmin;
+       height:60vmin;
+       margin:60px;
+       align-items: center;
+       flex-wrap: wrap;
+       justify-content: center;
+       background-color: rgb(66, 246, 186);
+       }
+   
+     .box{
+       width: 18vmin;
+       height: 18vmin;
+       border: 1px solid black;
+       margin:5px;
+       font-size: 45px;
+       /* color:rgb(128, 18, 18); */
+       color: black;
+       background-color:rgb(227, 227, 120);
+       border-radius:1rem;
+       border: none;
+      }
+      #reset{
+       background-color: black;
+       border-radius:1rem;
+       border:none;
+       padding:1rem;
+       color:white;
+       font-size:18px;
+      }
+      .up{
+       height:100vmin;
+       display:flex;
+       justify-content: center;
+       align-items: center;
+       flex-direction: column;
+      }
+      .hide
+      {
+       display:none;
+      }
+      .win{
+       font-size:30px;
+       color:beige;
+      }
+      #new{
+       background-color: black;
+       border-radius:1rem;
+       border:none;
+       padding:1rem;
+       color:white;
+       font-size:18px;
+      }
+     </style>
+   </head>
+   <body>
+     <div class="up hide">
+       <p class="win">Winner</p>
+       <button id="new">New Game</button>
+     </div>
+       <h1>Infinite Tic-Tac-Toe</h1>
+       <div class="cont">
+       <div id="board">
+           <button class="box"></button>
+           <button class="box"></button>
+           <button class="box"></button>
+           <button class="box"></button>
+           <button class="box"></button>
+           <button class="box"></button>
+           <button class="box"></button>
+           <button class="box"></button>
+           <button class="box"></button>
+       </div>
+       </div>
+       <button id="reset">Reset Game</button>
+       <script>
+        let boxes=document.querySelectorAll(".box");
+        let w=document.querySelector(".win");
+        let upp=document.querySelector(".up");
+        let newbtn=document.querySelector("#new");
+        let resetbtn=document.querySelector("#reset");
+        let turno=true;
+        let a=0;
+        let b=0;
+        let xp=[];
+        let op=[];
+ 
+      const winpattern=[
+      [0,1,2],
+      [3,4,5],
+      [6,7,8],
+      [0,3,6],
+      [1,4,7],
+      [2,5,8],
+      [0,4,8],
+      [2,4,6],
+     ];
+
+
+    const re=()=>{
+      upp.classList.add("hide");
+      boxes.forEach((box)=>{
+       box.innerText="";
+      });
+    }
+  
+    const disable=()=>{
+      boxes.forEach((box)=>{
+       box.disabled=true;
+      });
+    }
+
+     boxes.forEach((box)=>{
+      box.addEventListener("click",()=>{
+            const boxIndex = Array.from(boxes).indexOf(box);
+            if(turno)
+            {
+               if(a>=3){
+               let ind=op.shift();
+               boxes[ind].innerText="";
+               }
+               box.innerText="S";
+               op.push(boxIndex);
+               turno=false;
+               a++;
+            }
+            else{
+                if(b>=3){
+               let ind=xp.shift();
+               boxes[ind].innerText="";
+               }
+               box.innerText="N";
+               xp.push(boxIndex);
+               turno=true;
+               b++; 
+            }
+          checkwinner();
+       })
+    });
+    
+
+    const showwinner=(p)=>{
+      w.innerText=`congratulations, Winner is ${p}`;
+      upp.classList.remove("hide");
+      disable();
+    }
+    
+
+    const checkwinner=()=>{
+      for(let pattern of winpattern){
+          let p1=boxes[pattern[0]].innerText;
+          let p2=boxes[pattern[1]].innerText;
+          let p3=boxes[pattern[2]].innerText;
+          if(p1!="" && p2!=""&&p3!="")
+         {
+         if(p1===p2 && p2===p3)
+         {
+          showwinner(p1);
+         }
+         }
+      }
+    }
+
+    resetbtn.addEventListener("click",re);
+    newbtn.addEventListener("click",re);
+       </script>
+    </body>
+</html>
